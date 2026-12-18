@@ -1,0 +1,33 @@
+# Render Blueprint — your WEBSITE only. Ledgerline itself runs on your laptop (or AWS).
+# In Render: New → Blueprint → connect the PRIVATE GitHub repository that holds these files → fill in the values it asks for.
+# FREE, with nothing that expires: there is no database here. Each "Get Ledgerline" request is emailed to you, so set up the
+# email service below (otherwise requests are lost when the free service restarts). The free web service sleeps after
+# 15 minutes without visitors and takes about a minute to wake. There is no sign-in on the website.
+services:
+  - type: web
+    name: ledgerline-website
+    runtime: node
+    plan: free
+    region: singapore                 # Render's closest region to Pakistan
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: LL_MODE
+        value: website                # only the website pages and the "Get Ledgerline" form
+      - key: BOOTSTRAP_ADMIN
+        value: "0"                    # no admin account: nothing on the website to sign in to
+      - key: APP_SECRET
+        generateValue: true
+      - key: OWNER_EMAIL
+        sync: false                   # your email: every request from the website is sent here
+      - key: RESEND_API_KEY
+        sync: false                   # your Resend key (free account), so those emails can be sent
+      - key: EMAIL_FROM
+        sync: false                   # onboarding@resend.dev works if OWNER_EMAIL is the email you signed up to Resend with
+      - key: APP_URL
+        sync: false                   # your laptop's fixed address, e.g. https://my-laptop.tail1234.ts.net — the website's Sign in goes there
+      - key: PRICE_TEXT
+        sync: false                   # optional: what the pricing page shows, e.g. "PKR 9,999 a month"

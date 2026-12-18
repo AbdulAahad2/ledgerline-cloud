@@ -1,0 +1,34 @@
+{
+  "name": "ledgerline-cloud",
+  "version": "1.0.0",
+  "description": "Ledgerline ERP as a subscription service: one private database per company, Stripe billing, add-ons built only by AI.",
+  "main": "server.js",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --test --test-concurrency=1 \"test/*.test.js\"",
+    "build:exe": "node tools/build-exe.js",
+    "build:linux": "node tools/build-exe.js --linux"
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0",
+    "@yao-pkg/pkg": "6.26.1"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  },
+  "bin": "desktop.js",
+  "pkg": {
+    "assets": [
+      "public/**/*",
+      "lib/build-info.json"
+    ],
+    "scripts": [
+      "lib/**/*.js",
+      "server.js"
+    ]
+  }
+}
